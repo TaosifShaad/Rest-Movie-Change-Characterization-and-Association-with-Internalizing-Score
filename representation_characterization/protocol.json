@@ -1,0 +1,45 @@
+{
+  "seed": 943,
+  "bootstrap_draws": 2000,
+  "pca": {
+    "primary": "standardized, rank 10",
+    "sensitivity": "centered-only and ranks 20/40",
+    "orientation": "largest absolute loading positive"
+  },
+  "ridge_alpha_grid": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000,
+    10000
+  ],
+  "logistic_C_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "level2_fixed": {
+    "rank": 10,
+    "ridge_alpha": 10,
+    "logistic_C": 0.1
+  },
+  "nested_selection": "Mean validation loss across inner releases, scaling and PCA refit on each inner training set. Squared error for continuous targets and log loss for recorded Gender.",
+  "quality": [
+    "n_rest",
+    "n_movie",
+    "rest_duration_s",
+    "movie_duration_s",
+    "n_rest_final_combined_bad_channels",
+    "n_movie_final_combined_bad_channels"
+  ],
+  "adjustment": "Complete verified records. C1 uses nested unadjusted, age/Gender, and age/Gender/technical/release descriptive designs. Held-out probe nuisance uses age/Gender and technical variables. C3 descriptive adjustment uses release and technical variables.",
+  "multiplicity": "BH within analysis level and scientific family. C1 primary cross-context change, supporting levels, regional, individual PC, rank/scale, and paired probe families. C3 age, recorded Gender and joint demographic families.",
+  "uncertainty": "Paired release bootstrap and release-level exact sign-flip for continuous probe gains. Within-release paired participant bootstrap for descriptive/reliability estimates where specified. Classical nested regression F tests and partial R\u00b2.",
+  "reliability": "Deterministic local time-block random assignment (943), ten realizations including primary, matched equal even counts, early/late sensitivity, absolute agreement ICC(A,1), Pearson and Spearman, held-out Level 2 coordinates evaluated within fold."
+}
